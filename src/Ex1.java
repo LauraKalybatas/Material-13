@@ -1,7 +1,5 @@
 //referente ao exercicio 1 da apostila
 
-//CODIGO INCOMPLETO !!
-
 import java.util.Scanner;
 
 public class Ex1 {
@@ -22,13 +20,19 @@ public class Ex1 {
 
     public static void localizarPar(String[] palavra) {
         String inverso;
+        boolean achou = false;
+
         for(int j = 0; j < palavra.length; j++) {
             inverso = inverter(palavra[j]);
             for(int i = j + 1; i < palavra.length; i++) {
-                if(inverso.equalsIgnoreCase(palavra[i])){
-                    System.out.println("(" + inverso + ", " + palavra[i] + "(");
+                if(inverso.equalsIgnoreCase(palavra[i])) {
+                    System.out.println("(" + palavra[j] + ", " + palavra[i] + ")");
+                    achou = true;
                 }
             }
+        }
+        if(achou == false) {
+            System.out.println("Não há pares de inverso");
         }
     }
 
@@ -44,6 +48,6 @@ public class Ex1 {
             j--;
         }
 
-        return palavra;
+        return new String(letra);
     }
 }
